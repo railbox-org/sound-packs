@@ -1,0 +1,30 @@
+2:EN57
+F0:3:F0
+F1:6:Silnik
+F2:16M:Trąbka Wysoka
+F3:4:Światła kabiny
+F4:2:Światło wewnętrzne
+F5:22:Światła tablicy
+F6:16M:Trąbka Niska
+F7:9:Tryb manewrowy
+F8:50:Sygnał Pc2
+F11:34M:Gwizdek
+F12:31:Stukot kół
+F13:23:Skrzypienie kół
+F14:7:Hałas od gum
+F15:8:Zapowiedź 1
+F16:8:Zapowiedź 2
+F17:44:Sprężarka
+F18:28M:Ciśnienie
+F19:44:Sprężarka 2
+F20:8M:Info ->
+F21:8M:Info <-
+F22:43:Wył. dźwięk hamowania
+F23:101:Wyciszenie
+F24:13:Pantograf
+F25:18:Drzwi wagonu
+F26:15:Bzyczek
+F28:65:Wi-Fi
+F29:18:Drzwi kabiny
+F30:57:Piaskowanie
+F31:19:Wentylator
