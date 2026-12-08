@@ -1,3 +1,5 @@
 *.zip
 16kHz/
 32kHz/
+__pycache__/
+dist/

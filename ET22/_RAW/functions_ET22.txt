@@ -17,7 +17,7 @@ F14:43:Hamulec
 F15:8:Zapowiedź 1
 F17:44:Sprężarka
 F18:28M:Ciśnienie
-F19:44:Mała sprężarka
+F19:44:Sprężarka mała
 F20:18:Drzwi lokomotywy
 F21:57:Piaskowanie
 F22:43:Wył. dźwięk hamowania

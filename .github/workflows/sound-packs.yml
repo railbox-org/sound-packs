@@ -1,0 +1,145 @@
+name: Sound packs
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sound-packs-release
+  cancel-in-progress: false
+
+jobs:
+  detect:
+    runs-on: ubuntu-latest
+    outputs:
+      packs: ${{ steps.changed.outputs.packs }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Find the last completely published source
+        id: baseline
+        uses: actions/github-script@v9
+        with:
+          result-encoding: string
+          script: |
+            if (context.eventName === 'workflow_dispatch') return '';
+            try {
+              const {data} = await github.rest.repos.getReleaseByTag({
+                ...context.repo, tag: 'sound-packs'
+              });
+              return (data.body || '').match(/<!-- sound-packs-source: ([0-9a-f]{40}) -->/)?.[1] || '';
+            } catch (error) {
+              if (error.status !== 404) throw error;
+              return '';
+            }
+      - name: Select affected packs
+        id: changed
+        env:
+          BASE: ${{ steps.baseline.outputs.result }}
+        run: python _scripts/changed_packs.py --base "$BASE" --output "$GITHUB_OUTPUT"
+
+  build:
+    needs: detect
+    if: needs.detect.outputs.packs != '[]'
+    runs-on: ubuntu-latest
+    env:
+      FFMPEG_VERSION: "8.1"
+    strategy:
+      fail-fast: false
+      matrix:
+        pack: ${{ fromJSON(needs.detect.outputs.packs) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: _scripts/requirements.txt
+      - name: Cache FFmpeg and ffprobe
+        id: ffmpeg-cache
+        uses: actions/cache@v5
+        with:
+          path: ${{ runner.temp }}/ffmpeg
+          key: ffmpeg-${{ runner.os }}-${{ runner.arch }}-${{ env.FFMPEG_VERSION }}-v1
+      - name: Download FFmpeg and ffprobe
+        if: steps.ffmpeg-cache.outputs.cache-hit != 'true'
+        run: |
+          archive="ffmpeg-n${FFMPEG_VERSION}-latest-linux64-gpl-${FFMPEG_VERSION}.tar.xz"
+          release="https://github.com/FFmpeg-Builds/FFmpeg-Builds/releases/download/latest"
+          curl --fail --location --retry 3 "$release/checksums.sha256" --output "$RUNNER_TEMP/ffmpeg-checksums.sha256"
+          curl --fail --location --retry 3 "$release/$archive" --output "$RUNNER_TEMP/$archive"
+          (cd "$RUNNER_TEMP" && sha256sum --check --ignore-missing ffmpeg-checksums.sha256)
+          mkdir -p "$RUNNER_TEMP/ffmpeg"
+          tar -xJf "$RUNNER_TEMP/$archive" --strip-components=1 -C "$RUNNER_TEMP/ffmpeg"
+      - name: Add FFmpeg and ffprobe to PATH
+        run: |
+          echo "$RUNNER_TEMP/ffmpeg/bin" >> "$GITHUB_PATH"
+          "$RUNNER_TEMP/ffmpeg/bin/ffmpeg" -version
+          "$RUNNER_TEMP/ffmpeg/bin/ffprobe" -version
+      - run: python -m pip install -r _scripts/requirements.txt
+      - name: Test the pipeline
+        run: python -m unittest discover -s _scripts/tests -v
+      - name: Build both rates and all options
+        env:
+          PACK: ${{ matrix.pack }}
+        run: python _scripts/build_packs.py --pack "$PACK" --output dist
+      - uses: actions/upload-artifact@v7
+        with:
+          name: sound-${{ matrix.pack }}
+          path: dist/*.zip
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: sound-*
+          merge-multiple: true
+          path: dist
+      - name: Ensure the fixed release exists
+        uses: actions/github-script@v9
+        with:
+          script: |
+            try {
+              await github.rest.repos.getReleaseByTag({...context.repo, tag: 'sound-packs'});
+            } catch (error) {
+              if (error.status !== 404) throw error;
+              await github.rest.repos.createRelease({
+                ...context.repo, tag_name: 'sound-packs', target_commitish: context.sha,
+                name: 'Sound packs (PL)', body: 'Polish sound packs. Publication in progress.'
+              });
+            }
+      - name: Replace affected assets without changing their URLs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: gh release upload sound-packs dist/*.zip --clobber
+      - name: Mark publication complete
+        uses: actions/github-script@v9
+        with:
+          script: |
+            await github.rest.git.updateRef({
+              ...context.repo, ref: 'tags/sound-packs', sha: context.sha, force: true
+            });
+            const {data} = await github.rest.repos.getReleaseByTag({
+              ...context.repo, tag: 'sound-packs'
+            });
+            await github.rest.repos.updateRelease({
+              ...context.repo, release_id: data.id, name: 'Sound packs (PL)',
+              body: 'Ready-to-upload Polish sound packs. Extract the selected ZIP and upload all files from its root.\n\n' +
+                    `<!-- sound-packs-source: ${context.sha} -->`,
+              make_latest: 'true'
+            });

@@ -1,0 +1,22 @@
+2:Vectron
+F0:3:F0
+F1:6:Silnik
+F2:16M:Trąbka Wysoka
+F3:16M:Trąbka Niska
+F4:19:Wentylator
+F5:14:Światła długie
+F6:9:Tryb manewrowy
+F9:34M:Gwizdek
+F10:30M:Sprzęganie
+F11:30M:Rozsprzęganie
+F12:31:Stukot kół
+F13:23:Skrzypienie kół
+F14:43:Hamulec
+F17:44:Sprężarka
+F18:28M:Ciśnienie
+F20:18:Drzwi lokomotywy
+F21:57:Piaskowanie
+F22:43:Wył. dźwięk hamowania
+F23:101:Wyciszenie
+F24:13:Pantograf
+F28:65:Wi-Fi
