@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="50mm" height="50mm" version="1.1" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 5000 5000" enable-background="new 0 0 256 256">
+  <g id="Layer1">
+    <path fill="#1B3045" d="M1864 2532l-191 0c-36,0 -64,28 -64,63 0,35 28,64 64,64l127 0 0 127c0,35 29,64 64,64 35,0 63,-29 63,-64l0 -191c0,-35 -28,-63 -63,-63z" />
+    <path fill="#1B3045" d="M3327 1005l-1654 0c-36,0 -64,28 -64,64l0 1017c0,35 28,64 64,64l763 0 128 0 763 0c36,0 64,-29 64,-64l0 -1017c0,-36 -28,-64 -64,-64zm-63 1018l-1528 0 0 -891 1528 0 0 891z" />
+    <path fill="#1B3045" d="M3645 4123l0 -3309c0,-35 -28,-64 -63,-64l-2163 0c-36,0 -64,29 -64,64l0 3309 -255 0 0 127 319 0 2163 0 318 0 0 -127 -255 0zm-126 0l-2037 0 0 -3246 2037 0 0 3246 0 0z" />
+    <polygon fill="#F4FFB6" points="1736,2023 3264,2023 3264,1132 1736,1132 " />
+  </g>
+</svg>

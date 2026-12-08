@@ -1,4 +1,6 @@
 import io
+import re
+import shutil
 import sys
 import tempfile
 import unittest
@@ -14,6 +16,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from build_packs import create_archive, validate_wav
 from changed_packs import affected_packs
 from cv_definitions import max_brightness
+from generate_html import ICON_URL, generate_pages
 from generate_txt import generate
 from packs import PACKS, LocoType, function_lines, generated_files, get_pack, select_packs
 from wave_convert import convert_pack
@@ -26,6 +29,9 @@ class PipelineTests(unittest.TestCase):
         self.root = Path(self.temporary.name)
 
     def prepare(self, packs):
+        if not (self.root / "_icons").exists():
+            shutil.copytree(Path(__file__).resolve().parents[2] / "_icons",
+                            self.root / "_icons")
         for pack in packs:
             pack.raw(self.root).mkdir(parents=True, exist_ok=True)
             if pack.mapping:
@@ -70,6 +76,7 @@ class PipelineTests(unittest.TestCase):
                 with zipfile.ZipFile(archive) as bundle:
                     names = bundle.namelist()
                     self.assertTrue(all("/" not in name for name in names))
+                    self.assertFalse(any(name.endswith((".html", ".svg")) for name in names))
                     self.assertEqual(len([n for n in names if n.startswith("functions")]), 1)
                     self.assertEqual(bundle.read("functions.txt"),
                                      (pack.raw(self.root) / pack.functions).read_bytes())
@@ -130,6 +137,76 @@ class PipelineTests(unittest.TestCase):
                 (pack.functions, "functions.txt"),
             ):
                 self.assertEqual(bundle.read(target), (pack.raw(self.root) / source).read_bytes())
+
+    def test_function_html_reads_txt_and_maps_icons_with_escaped_labels(self):
+        pack = get_pack("SM42", "PIKO")
+        self.prepare([pack])
+        functions = pack.raw(self.root) / pack.functions
+        functions.write_text(
+            '3:A & <B>\nF2:16M:Horn <loud>: "test" & more\nF11:30:Couple\n'
+            "F23:101:Mute\nF30:124:Oil\nF31:0:Unknown\n",
+            encoding="utf-8",
+        )
+        for state, icons in (
+            ("_on", ("func_horn_on.svg", "func_hook_set_on.svg", "func_mute_on.svg",
+                     "func_oil_on.svg", "func_unknown_on.svg")),
+            ("_off", ("func_horn_off.svg", "func_hook_off.svg", "func_mute_off.svg",
+                      "func_oil_off.svg", "func_unknown_off.svg")),
+        ):
+            with self.subTest(state=state), patch("generate_html.ICON_STATE", state):
+                generate_pages(self.root, [pack])
+                page = functions.with_suffix(".html").read_text(encoding="utf-8")
+                self.assertIn("<h1>A &amp; &lt;B&gt;</h1>", page)
+                self.assertIn("Horn &lt;loud&gt;: &quot;test&quot; &amp; more", page)
+                self.assertIn('title="Funkcja chwilowa">(M)</span>', page)
+                for name in icons:
+                    self.assertIn(f'src="{ICON_URL}/{name}"', page)
+                self.assertEqual(page.count('<th scope="row">'), 5)
+
+    def test_function_html_local_links_preserve_separate_profiles(self):
+        packs = select_packs(["SM42", "EN57"])
+        self.prepare(packs)
+        before = {path: path.read_bytes() for path in self.root.rglob("*.txt")}
+        generate(self.root, packs, local_icons=True)
+        pages = {path: path.read_bytes() for path in self.root.rglob("*.html")}
+        self.assertEqual(len(pages), 4)
+        for path, content in pages.items():
+            with self.subTest(page=path.name):
+                page = content.decode("utf-8")
+                self.assertNotIn("raw.githubusercontent.com", page)
+                for src in re.findall(r'<img src="([^"]+)"', page):
+                    self.assertTrue(src.startswith("../../_icons/"), src)
+                    self.assertTrue(src.endswith(("_on.svg", "_off.svg")), src)
+                    self.assertTrue((path.parent / src).is_file(), src)
+        raw = get_pack("SM42", "KIT").raw(self.root)
+        self.assertIn("Swiatla pulpitu", (raw / "functions_SM42_kit.html").read_text(encoding="utf-8"))
+        self.assertNotIn("Swiatla pulpitu", (raw / "functions_SM42.html").read_text(encoding="utf-8"))
+        generate(self.root, packs, local_icons=True)
+        self.assertEqual(before, {path: path.read_bytes() for path in self.root.rglob("*.txt")})
+        self.assertEqual(pages, {path: path.read_bytes() for path in self.root.rglob("*.html")})
+
+    def test_invalid_function_profiles_preserve_previous_html(self):
+        pack = get_pack("EP08")
+        self.prepare([pack])
+        functions = pack.raw(self.root) / pack.functions
+        previous = functions.with_suffix(".html").read_bytes()
+        for content, error, message in (
+            ("Invalid header\nF0:3:Lights\n", ValueError, "Expected locomotive type"),
+            ("2:EP08\nF0:3\n", ValueError, "Invalid function entry"),
+            ("2:EP08\nF0:125:Unknown\n", ValueError, "Unknown PIKO function type 125"),
+            ("2:EP08\nF0:3:Lights\nF0:4:Cab\n", ValueError, "Duplicate function F0"),
+        ):
+            with self.subTest(content=content):
+                functions.write_text(content, encoding="utf-8")
+                with self.assertRaisesRegex(error, message):
+                    generate_pages(self.root, [pack])
+                self.assertEqual(functions.with_suffix(".html").read_bytes(), previous)
+        functions.write_text("2:EP08\nF0:3:Lights\n", encoding="utf-8")
+        for state in ("_on", "_off"):
+            (self.root / "_icons" / f"func_main_light{state}.svg").unlink()
+        with self.assertRaisesRegex(FileNotFoundError, "Missing function icon"):
+            generate_pages(self.root, [pack])
+        self.assertEqual(functions.with_suffix(".html").read_bytes(), previous)
 
     def test_function_header_and_shared_defaults_follow_catalogue_metadata(self):
         base = get_pack("M62")

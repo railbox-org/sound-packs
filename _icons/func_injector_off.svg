@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="50mm" height="50mm" version="1.1" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 5000 5000" enable-background="new 0 0 256 256">
+  <g id="Layer1">
+    <g>
+      <polygon fill="#1B3045" fill-rule="nonzero" points="1027,3029 1027,2595 756,2595 756,2469 1153,2469 1153,3029 " />
+      <polygon fill="#1B3045" fill-rule="nonzero" points="762,2015 762,2707 750,2707 750,2015 " />
+      <polygon fill="#1B3045" fill-rule="nonzero" points="914,3022 1808,3022 1808,3036 914,3036 " />
+      <polygon fill="#1B3045" fill-rule="nonzero" points="4238,2758 4238,1965 4250,1965 4250,2758 " />
+      <polygon fill="#1B3045" fill-rule="nonzero" points="4250,1965 4250,2200 2689,2322 2689,2015 2802,2015 2802,2200 4136,2095 4136,1965 " />
+      <polygon fill="#1B3045" fill-rule="nonzero" points="4136,2758 4136,2641 2802,2536 2802,2733 2689,2733 2689,2413 4250,2536 4250,2758 " />
+      <polygon fill="#1B3045" fill-rule="nonzero" points="2575,2733 2575,2535 1682,2591 1682,2922 1808,2922 1808,3036 1568,3036 1568,2484 2689,2414 2689,2733 " />
+      <polygon fill="#1B3045" fill-rule="nonzero" points="2689,2015 2689,2321 1581,2251 1581,2078 1097,2078 1097,1965 1694,1965 1694,2145 2575,2201 2575,2015 " />
+      <polygon fill="#1B3045" fill-rule="nonzero" points="1166,1965 1166,2254 813,2254 813,2129 1040,2129 1040,1965 " />
+      <polygon fill="#1B3045" fill-rule="nonzero" points="750,2254 750,2015 864,2015 864,2254 " />
+      <polygon fill="#1B3045" fill-rule="nonzero" points="914,2922 1153,2922 1153,3036 914,3036 " />
+      <polygon fill="#1B3045" fill-rule="nonzero" points="750,2707 750,2469 864,2469 864,2707 " />
+      <polygon fill="#1B3045" fill-rule="nonzero" points="1493,2293 1493,2431 1481,2431 1481,2293 " />
+      <polygon fill="#1B3045" points="1153,2494 1493,2431 1493,2406 1153,2469 " />
+      <polygon fill="#1B3045" points="1493,2293 1166,2230 1166,2254 1493,2317 " />
+      <path fill="#1B3045" fill-rule="nonzero" d="M2563 2141c-17,0 -31,-14 -31,-31 0,-18 14,-32 31,-32l252 0c18,0 32,14 32,32 0,17 -14,31 -32,31l-252 0z" />
+      <path fill="#1B3045" fill-rule="nonzero" d="M2563 2670c-17,0 -31,-14 -31,-32 0,-17 14,-31 31,-31l252 0c18,0 32,14 32,31 0,18 -14,32 -32,32l-252 0z" />
+      <polygon fill="#1B3045" fill-rule="nonzero" points="2676,2733 2676,2015 2701,2015 2701,2733 " />
+      <polygon fill="#1B3045" fill-rule="nonzero" points="2512,2104 2865,2104 2865,2116 2512,2116 " />
+      <polygon fill="#1B3045" fill-rule="nonzero" points="2512,2632 2865,2632 2865,2644 2512,2644 " />
+    </g>
+  </g>
+</svg>

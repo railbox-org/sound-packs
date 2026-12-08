@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="50mm" height="50mm" version="1.1" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 5000 5000">
+  <g id="Layer1">
+    <path fill="#F4FFB6" d="M3092 2828c41,-41 64,-97 64,-155l0 -392 219 0c121,0 219,-98 219,-218l0 -859c120,27 231,86 320,176l181 181 155 -155 -181 -181c-164,-164 -387,-256 -619,-256l-1900 0c-232,0 -455,92 -619,256l-181 181 155 155 181 -181c106,-106 242,-171 389,-188l1025 1025c41,41 97,64 155,64l128 0 -1313 1313 -720 0 0 437 3500 0 0 -437 -1923 0 765 -766zm283 -765l-261 0 -109 -219 370 0 0 219zm-1595 -875l1595 0 0 437 -1158 0 -437 -437zm875 875l-219 -219 324 0 110 219 -215 0zm-875 1531l1158 -1158 0 237 -921 921 -237 0z" />
+  </g>
+</svg>

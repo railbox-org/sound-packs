@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="50mm" height="50mm" version="1.1" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd" viewBox="0 0 5000 5000">
+  <g id="Layer1">
+    <polygon fill="#F4FFB6" points="4167,1667 1988,1667 1500,2078 1500,2333 4167,2333 " />
+    <path fill="#F4FFB6" d="M4167 1000l-2440 0 -894 745 0 588 334 0 0 -333c0,-49 21,-96 59,-127l594 -500c30,-26 68,-40 107,-40l2240 0 0 -333z" />
+  </g>
+  <g id="Layer2">
+    <path fill="#1B3045" d="M4333 667l-2666 0c-39,0 -77,13 -107,38l-1000 834c-38,31 -60,78 -60,128l0 833c0,0 0,0 0,0l0 1667c0,92 75,166 167,166l3666 0c92,0 167,-74 167,-166l0 -1667c0,0 0,0 0,0l0 -1000 0 -667c0,-92 -75,-166 -167,-166zm-2833 1666l0 -255 488 -411 2179 0 0 666 -2667 0zm-667 -588l894 -745 2440 0 0 333 -2240 0c-39,0 -77,14 -107,40l-594 500c-38,31 -59,78 -59,127l0 333 -334 0 0 -588zm3334 2255l-3334 0 0 -1333 500 0 401 0 766 0 333 0 665 0 669 0 0 1333z" />
+  </g>
+</svg>

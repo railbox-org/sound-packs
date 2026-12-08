@@ -87,6 +87,35 @@ The generator creates the selected configuration files, converts audio from each
 Both sample rates are generated. Selecting a pack name builds all its options;
 selecting a full option name builds only that option. Audio sources are not modified.
 
+## Function-list HTML pages
+
+Configuration generation and pack builds also create an HTML page beside each selected
+functions TXT file, for example `SM42/_RAW/functions_SM42.html` and
+`SM42/_RAW/functions_SM42_kit.html`. Each page lists the function number, icon (on-state
+by default) and Polish description; `M` marks a momentary function. HTML pages and icons are not
+included in decoder ZIP archives.
+
+Generate configuration and pages without converting audio:
+
+```powershell
+python _scripts\generate_txt.py
+python _scripts\generate_txt.py --pack SM42 --local-icons
+```
+
+To regenerate only the pages from existing functions TXT files:
+
+```powershell
+python _scripts\generate_html.py --pack SM42
+python _scripts\generate_html.py --pack SM42 --local-icons
+```
+
+By default, images use absolute URLs under
+`https://raw.githubusercontent.com/railbox-org/sound-packs/main/_icons/`.
+
+Use `--local-icons` to open a generated page directly in a browser for offline review.
+This uses relative links to the repository's `_icons/` folder. Omit the option and
+regenerate before using the page on Wix.
+
 ## Automatic ZIP generation
 
 GitHub Actions generates archives when pack sources, mappings or generation scripts
