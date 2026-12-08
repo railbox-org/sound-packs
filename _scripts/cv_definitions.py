@@ -1,0 +1,135 @@
+"""Named RB2300 CVs from the English app CSV, plus used firmware-only CVs."""
+
+from enum import IntEnum
+
+
+class CV(IntEnum):
+    DECODER_ADDRESS = 1
+    MINIMUM_SPEED = 2
+    ACCELERATION_TIME = 3
+    DECELERATION_TIME = 4
+    MAXIMUM_SPEED = 5
+    AVERAGE_SPEED = 6
+    SOFTWARE_VERSION = 7
+    MANUFACTURER_ID_DECODER_RESET = 8
+    LONG_ADDRESS_HIGHER_BYTE = 17
+    LONG_ADDRESS_LOWER_BYTE = 18
+    ADDRESS_FOR_MULTIPLE_TRACTION = 19
+    AUTOMATIC_STOPPING_CONFIGURATION = 27
+    RAILCOM_CONFIGURATION = 28
+    DECODER_CONFIGURATION_1 = 29
+    PID_KP_FAST_DRIVING = 50
+    PID_KP_SLOW_DRIVING = 51
+    PID_KSM = 52
+    PID_EMF_A = 53
+    PID_KD_FAST_DRIVING = 54
+    PID_KD_SLOW_DRIVING = 55
+    BACKEMF_PID_INTERVAL = 58
+    BACKEMF_MEASUREMENT_DELAY = 59
+    BACKEMF_VOLTAGE_AT_MAXIMUM_SPEED = 60
+    ACCELERATION_TIME_SHUNTING_MODE = 61
+    DECELERATION_TIME_SHUNTING_MODE = 62
+    START_DELAY = 63
+    PINS_CONFIGURATION = 64
+    PRODUCT_CODE_1 = 110
+    PRODUCT_CODE_2 = 111
+    LIGHTING_EFFECT_OUTPUT_F0_F = 112
+    LIGHTING_EFFECT_OUTPUT_F0_R = 113
+    LIGHTING_EFFECT_OUTPUT_AUX1 = 114
+    LIGHTING_EFFECT_OUTPUT_AUX2 = 115
+    LIGHTING_EFFECT_OUTPUT_AUX3 = 116
+    LIGHTING_EFFECT_OUTPUT_AUX4 = 117
+    LIGHTING_EFFECT_OUTPUT_AUX5 = 118
+    MAXIMUM_BRIGHTNESS_OUTPUT_F0_F = 119
+    MAXIMUM_BRIGHTNESS_OUTPUT_F0_R = 120
+    MAXIMUM_BRIGHTNESS_OUTPUT_AUX1 = 121
+    MAXIMUM_BRIGHTNESS_OUTPUT_AUX2 = 122
+    MAXIMUM_BRIGHTNESS_OUTPUT_AUX3 = 123
+    MAXIMUM_BRIGHTNESS_OUTPUT_AUX4 = 124
+    MAXIMUM_BRIGHTNESS_OUTPUT_AUX5 = 125
+    MINIMUM_BRIGHTNESS_OUTPUT_F0_F = 126
+    MINIMUM_BRIGHTNESS_OUTPUT_F0_R = 127
+    MINIMUM_BRIGHTNESS_OUTPUT_AUX1 = 128
+    MINIMUM_BRIGHTNESS_OUTPUT_AUX2 = 129
+    MINIMUM_BRIGHTNESS_OUTPUT_AUX3 = 130
+    MINIMUM_BRIGHTNESS_OUTPUT_AUX4 = 131
+    MINIMUM_BRIGHTNESS_OUTPUT_AUX5 = 132
+    FLASHING_PERIOD_1 = 133
+    FLASHING_PERIOD_2 = 134
+    LIGHT_INTENSITY_FADE_IN_TIME_1 = 135
+    LIGHT_INTENSITY_FADE_IN_TIME_2 = 136
+    SINGLE_FLASH_TIME = 137
+    OWN_SEQUENCES_STEP_TIME = 138
+    FIRST_OWN_SEQUENCE_BEGINNING = 139
+    FIRST_OWN_SEQUENCE_END = 151
+    SECOND_OWN_SEQUENCE_BEGINNING = 152
+    SECOND_OWN_SEQUENCE_END = 164
+    SHUNTING_MODE_FUNCTION_NUMBER = 165
+    FUNCTION_VOLUME_FUNCTION_NUMBER = 192
+    FUNCTION_VOLUME_LEVEL = 193
+    LOAD_ACCEL = 194
+    LOAD_DECEL = 195
+    LOAD_MIN_AT_DRIVE = 196
+    WI_FI_FUNCTION = 200
+    WI_FI_SIGNAL_STRENGTH = 201
+    SOUND_PACKET_NUMBER = 202
+    VOLUME = 203
+    SMOOTHNESS_OF_SOUND_FUNCTIONS_CHANGES = 204
+    SMOOTHNESS_OF_ENGINE_SOUND_CHANGES = 205
+    MUTE_BRAKING_SOUND = 206
+    MUTE_ALL_SOUNDS_AT_ONCE = 207
+    DISABLING_LOGICAL_OPERATIONS = 208
+    CONNECTOR_21MTC_STANDARD = 209
+    FREQUENCY_OF_FX_LOOP_PX_SOUNDS = 210
+    LIGHTING_EFFECT_OUTPUT_AUX6 = 212
+    LIGHTING_EFFECT_OUTPUT_AUX7 = 213
+    LIGHTING_EFFECT_OUTPUT_DATA = 214
+    LIGHTING_EFFECT_OUTPUT_CLK = 215
+    MAXIMUM_BRIGHTNESS_OUTPUT_AUX6 = 219
+    MAXIMUM_BRIGHTNESS_OUTPUT_AUX7 = 220
+    MAXIMUM_BRIGHTNESS_OUTPUT_DATA = 221
+    MAXIMUM_BRIGHTNESS_OUTPUT_CLK = 222
+    MINIMUM_BRIGHTNESS_OUTPUT_AUX6 = 226
+    MINIMUM_BRIGHTNESS_OUTPUT_AUX7 = 227
+    MINIMUM_BRIGHTNESS_OUTPUT_DATA = 228
+    MINIMUM_BRIGHTNESS_OUTPUT_CLK = 229
+
+
+_OUTPUTS = ("F0_F", "F0_R", "AUX1", "AUX2", "AUX3", "AUX4", "AUX5",
+            "AUX6", "AUX7", "DATA", "CLK")
+MAX_BRIGHTNESS_CVS = {
+    output: CV[f"MAXIMUM_BRIGHTNESS_OUTPUT_{output}"] for output in _OUTPUTS
+}
+LIGHTING_EFFECT_CVS = {
+    output: CV[f"LIGHTING_EFFECT_OUTPUT_{output}"] for output in _OUTPUTS
+}
+
+
+def cv_values(**settings: int) -> list[str]:
+    lines = []
+    for name, value in settings.items():
+        try:
+            cv = CV[name]
+        except KeyError as error:
+            raise ValueError(f"Unknown CV setting: {name}") from error
+        if type(value) is not int or not 0 <= value <= 255:
+            raise ValueError(f"CV value for {name} must be an integer from 0 to 255: {value}")
+        lines.append(f"cv{cv.value}={value}")
+    return lines
+
+
+def _output_values(cvs: dict[str, CV], outputs: dict[str, int], label: str) -> list[str]:
+    for output, value in outputs.items():
+        if output not in cvs:
+            raise ValueError(f"Unknown {label} output: {output}")
+        if type(value) is not int or not 0 <= value <= 255:
+            raise ValueError(f"{label.capitalize()} for {output} must be an integer from 0 to 255: {value}")
+    return cv_values(**{cvs[output].name: value for output, value in outputs.items()})
+
+
+def max_brightness(**outputs: int) -> list[str]:
+    return _output_values(MAX_BRIGHTNESS_CVS, outputs, "brightness")
+
+
+def lighting_effect(**outputs: int) -> list[str]:
+    return _output_values(LIGHTING_EFFECT_CVS, outputs, "lighting effect")

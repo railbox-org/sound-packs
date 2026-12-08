@@ -1,4 +1,4 @@
-1:Tp1_Br55
+1:Tp1/BR55
 F0:3:F0
 F1:6:Silnik
 F2:17M:Gwizdek długi

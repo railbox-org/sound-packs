@@ -1,11 +1,4 @@
 @echo off
-for /d %%F in (*) do (
-    if not "%%~nxF"=="_mappings" (
-        if not "%%~nxF"=="_scripts" (
-            echo.
-            echo Converting folder: %%~nxF
-            python _scripts/wave_convert.py "%%F" --otype adpcm --rate all
-        )
-    )
-)
+python "%~dp0_scripts\build_packs.py" --internal
+if errorlevel 1 exit /b 1
 pause

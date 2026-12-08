@@ -1,4 +1,4 @@
-3:ST44_M62
+3:ST44/M62
 F0:3:F0
 F1:6:Silnik
 F2:16M:Trąbka Wysoka

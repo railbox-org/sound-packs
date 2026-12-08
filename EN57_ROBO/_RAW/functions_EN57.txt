@@ -1,0 +1,29 @@
+2:EN57
+F0:3:Światła białe/czerwone
+F1:6:Silnik
+F2:16M:Trąbka Niska
+F3:2:Oświetlenie pasażerskie
+F4:22:Oświetlenie tablic kierunkowych
+F5:50:Sygnał Pc2
+F6:9:Tryb manewrowy
+F7:14:Przyciemnienie świateł
+F8:4:Wył. oświetlenia kabiny
+F9:18:Drzwi wagonu
+F10:44:Sprężarka
+F11:13:Pantograf
+F13:8:Zapowiedź 1
+F14:8:Zapowiedź 2
+F15:8M:Info ->
+F16:8M:Info <-
+F17:16M:Trąbka Wysoka
+F18:15:Bzyczek
+F20:34M:Gwizdek
+F22:23:Skrzypienie kół
+F23:31:Stukot kół
+F24:19:Wentylator
+F25:7:Hałas od gum
+F26:28M:Ciśnienie
+F27:30M:Sprzęganie / rozsprzęganie
+F28:65:Wi-Fi
+F29:18:Drzwi kabiny
+F30:57:Piaskowanie
