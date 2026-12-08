@@ -6,8 +6,6 @@ F3:16M:Trąbka Niska
 F4:19:Wentylator
 F5:14:Światła długie
 F6:9:Tryb manewrowy
-F7:64:Światła tylne
-F8:4:Światła kabiny
 F9:34M:Gwizdek
 F10:30M:Sprzęganie
 F11:30M:Rozsprzęganie
@@ -23,5 +21,4 @@ F22:43:Wył. dźwięk hamowania
 F23:101:Wyciszenie
 F24:13:Pantograf
 F25:18:Drzwi wagonu 1
-F27:50:Sygnał Pc2
 F28:65:Wi-Fi

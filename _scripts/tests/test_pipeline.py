@@ -284,6 +284,7 @@ class PipelineTests(unittest.TestCase):
         self.assertIn("F8:4:Wył. oświetlenia kabiny", robo)
         self.assertIn("F15:8M:Info ->", robo)
         self.assertIn("F16:8M:Info <-", robo)
+        self.assertIn("F27:30M:Sprzęganie / rozsprzęganie", robo)
         piko = function_lines(get_pack("EN57", "PIKO"))
         self.assertIn("F7:9:Tryb manewrowy", piko)
         self.assertIn("F8:50:Sygnał Pc2", piko)

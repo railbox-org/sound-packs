@@ -2,6 +2,7 @@
 
 The key supplies the pack name and default source folder/display label.
 Options inherit metadata; *_file keys override the selected raw TXT filenames.
+F_PC2 is opt-in through extra_functions, not a locomotive-type default.
 """
 
 from dataclasses import dataclass
@@ -154,8 +155,8 @@ COMMON_FUNCTIONS = {
 } # Exceptions: 4, 7, 8, 15, 16, 24, 25, 26, 27
 LIGHT_FUNCTIONS = {F_END, 8}
 TYPE_FUNCTIONS = {
-    LocoType.Electric: COMMON_FUNCTIONS | ANNOUNCEMENT_FUNCTIONS | LIGHT_FUNCTIONS | {F_FAN, F_PANTOGRAPH, F_PC2},
-    LocoType.Diesel: COMMON_FUNCTIONS | LIGHT_FUNCTIONS | {F_PC2},
+    LocoType.Electric: COMMON_FUNCTIONS | ANNOUNCEMENT_FUNCTIONS | LIGHT_FUNCTIONS | {F_FAN, F_PANTOGRAPH},
+    LocoType.Diesel: COMMON_FUNCTIONS | LIGHT_FUNCTIONS,
     LocoType.Steam: COMMON_FUNCTIONS | ANNOUNCEMENT_FUNCTIONS | {24},
 }
 TYPE_OVERRIDES = {
@@ -199,6 +200,7 @@ PACK_DEFINITIONS: dict[str, PackDefinition] = {
         "has_cv": False,
         "functions_file": "functions_BR232.txt",
         "logic": COMMON + OIL_PUMP + SHUNTING,
+        "extra_functions": {F_PC2},
         "function_overrides": INTERNAL_LIGHT,
     },
     "EN57": {
@@ -223,7 +225,7 @@ PACK_DEFINITIONS: dict[str, PackDefinition] = {
                 ],
                 "cv": cv_values(SHUNTING_MODE_FUNCTION_NUMBER=7, PINS_CONFIGURATION=1),
                 "extra_functions": {29, 30, 31},
-                "omitted_functions": {9, 10, F_PC2},
+                "omitted_functions": {9, 10},
                 "function_overrides": {
                     3: ("4", "Światła kabiny"),
                     4: ("2", "Światło wewnętrzne"),
@@ -249,7 +251,7 @@ PACK_DEFINITIONS: dict[str, PackDefinition] = {
                 "logic": ESTOP + block_drive(9, 27, 14, 13, 18, 20, 29)
                 + ["F10_L4000_DCL_V300", "F25_L4000_ACC_V200"],
                 "cv": cv_values(MUTE_BRAKING_SOUND=21, MUTE_ALL_SOUNDS_AT_ONCE=19),
-                "extra_functions": {29, 30},
+                "extra_functions": {27, 29, 30},
                 "omitted_functions": {12, 19, 21},
                 "function_overrides": {
                     0: ("3", "Światła białe/czerwone"),
@@ -276,12 +278,14 @@ PACK_DEFINITIONS: dict[str, PackDefinition] = {
         "mapping": "map_ep08.txt",
         "has_cv": False,
         "logic": COMMON + OIL_PUMP + SHUNTING + DIM,
+        "extra_functions": {F_PC2},
         "omitted_functions": SECOND_ANNOUNCEMENT_FUNCTIONS,
     },
     "EP09": {
         "loco_type": LocoType.Electric,
         "has_cv": False,
         "logic": [line for line in FAN_COUPLED_ELECTRIC if line != "F20_BLOCKDRV"], #Take all from FAN_COUPLED_ELECTRIC without F20_BLOCKDRV
+        "extra_functions": {F_PC2},
         "omitted_functions": {20},
         "options": {
             "PIKO": {
@@ -303,8 +307,8 @@ PACK_DEFINITIONS: dict[str, PackDefinition] = {
     "ES64U2": {
         "loco_type": LocoType.Electric,
         "logic": COMMON + ES_RANDOM + block_drive(*sorted(FIRST_ANNOUNCEMENT_FUNCTIONS)) 
-        + PRESSURE + SHUNTING + DIM,
-        "omitted_functions": SECOND_ANNOUNCEMENT_FUNCTIONS | {F_SMALL_AIR},
+        + PRESSURE + DIM,
+        "omitted_functions": LIGHT_FUNCTIONS | SECOND_ANNOUNCEMENT_FUNCTIONS | {F_SMALL_AIR},
         "options": {
             "PIKO": {
                 "cv": max_brightness(F0_F=127, F0_R=127),
@@ -334,7 +338,7 @@ PACK_DEFINITIONS: dict[str, PackDefinition] = {
         "cv": max_brightness(F0_F=127, F0_R=127) + cv_values(
             LOAD_ACCEL=200, LOAD_DECEL=50, LOAD_MIN_AT_DRIVE=40,
         ),
-        "omitted_functions": SECOND_ANNOUNCEMENT_FUNCTIONS | {F_PC2},
+        "omitted_functions": SECOND_ANNOUNCEMENT_FUNCTIONS,
         "function_overrides": {
             4: ("2", "Podświetlenie przedziału maszynowego"),
         },
@@ -344,6 +348,7 @@ PACK_DEFINITIONS: dict[str, PackDefinition] = {
         "display_name": "EU07/EP07",
         "has_cv": False,
         "logic": FAN_COUPLED_ELECTRIC,
+        "extra_functions": {F_PC2},
         "options": {
             "PIKO": {
                 "mapping": "map_eu07_piko.txt",
@@ -360,6 +365,7 @@ PACK_DEFINITIONS: dict[str, PackDefinition] = {
         "has_cv": False,
         "functions_file": "functions_ST44_M62.txt",
         "logic": COMMON + OIL_PUMP,
+        "extra_functions": {F_PC2},
         "function_overrides": INTERNAL_LIGHT,
     },
     "SM31": {
@@ -367,6 +373,7 @@ PACK_DEFINITIONS: dict[str, PackDefinition] = {
         "mapping": "map_sm31.txt",
         "has_cv": False,
         "logic": COMMON + OIL_PUMP + DIM,
+        "extra_functions": {F_PC2},
         "omitted_functions": LIGHT_FUNCTIONS,
     },
     "SM42": {
@@ -413,7 +420,6 @@ PACK_DEFINITIONS: dict[str, PackDefinition] = {
         + PRESSURE + [f"F{F_COMPRESSOR}_L6000_DCL_V400"],
         "cv": cv_values(MUTE_BRAKING_SOUND=69, LOAD_ACCEL=30, LOAD_DECEL=50, LOAD_MIN_AT_DRIVE=0),
         "extra_functions": ANNOUNCEMENT_FUNCTIONS,
-        "omitted_functions": {F_PC2},
         "function_overrides": {
             22: ("6", "Prądnica ogrzewcza"),
             26: ("18", "Drzwi wagonu "),
@@ -435,13 +441,14 @@ PACK_DEFINITIONS: dict[str, PackDefinition] = {
         "options": {
             "PIKO": {
                 "mapping": "map_vectron_piko.txt",
+                "extra_functions": {F_PC2},
             },
             "ROCO": {
                 "mapping": "map_vectron_roco.txt",
                 "logic_file": "logic_roco.txt",
                 "functions_file": "functions_Vectron_roco.txt",
                 "logic": COMMON + SHUNTING_LIGHT_BLOCKS + DIM,
-                "omitted_functions": LIGHT_FUNCTIONS | {F_PC2},
+                "omitted_functions": LIGHT_FUNCTIONS,
             },
         },
     },

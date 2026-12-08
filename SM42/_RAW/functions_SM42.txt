@@ -22,5 +22,4 @@ F22:43:Wył. dźwięk hamowania
 F23:101:Wyciszenie
 F25:18:Drzwi wagonu 1
 F26:18:Drzwi wagonu 2
-F27:50:Sygnał Pc2
 F28:65:Wi-Fi
