@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Creator: CorelDRAW X7 -->
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="50mm" height="50mm" version="1.1" shape-rendering="geometricPrecision" text-rendering="geometricPrecision" image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd"
+viewBox="0 0 5000 5000"
+ xmlns:xlink="http://www.w3.org/1999/xlink">
+ <g id="Layer_x0020_1">
+  <metadata id="CorelCorpID_0Corel-Layer"/>
+  <polygon fill="#F4FFB6" points="3200,2700 3200,1400 1300,1400 1300,2700 2000,2700 2600,2700 "/>
+  <path fill="#F4FFB6" d="M3200 1400l0 1300 200 0c110,0 200,-90 200,-200l0 -250 0 -400 0 -250c0,-110 -90,-200 -200,-200l-200 0z"/>
+  <polygon fill="#F4FFB6" points="3600,1850 3600,2250 4100,2250 4100,2050 4100,1850 "/>
+  <path fill="#F4FFB6" d="M1300 2700l0 -1300 -200 0c-110,0 -200,90 -200,200l0 900c0,110 90,200 200,200l200 0z"/>
+  <polygon fill="#F4FFB6" points="2600,2700 2000,2700 2000,2950 2300,2950 2600,2950 "/>
+  <path fill="none" stroke="#1B3045" stroke-width="120" stroke-linecap="round" stroke-linejoin="round" d="M1100 1400l2300 0c110,0 200,90 200,200l0 900c0,110 -90,200 -200,200l-2300 0c-110,0 -200,-90 -200,-200l0 -900c0,-110 90,-200 200,-200z"/>
+  <path fill="none" stroke="#1B3045" stroke-width="120" stroke-linecap="round" stroke-linejoin="round" d="M1300 1400l0 1300m1900 -1300l0 1300"/>
+  <polyline fill="none" stroke="#1B3045" stroke-width="120" stroke-linecap="round" stroke-linejoin="round" points="3600,1850 4100,1850 4100,2250 3600,2250 "/>
+  <line fill="none" stroke="#1B3045" stroke-width="120" stroke-linecap="round" stroke-linejoin="round" x1="4100" y1="2050" x2="4300" y2= "2050" />
+  <polyline fill="none" stroke="#1B3045" stroke-width="120" stroke-linecap="round" stroke-linejoin="round" points="2000,2700 2000,2950 2600,2950 2600,2700 "/>
+  <line fill="none" stroke="#1B3045" stroke-width="120" stroke-linecap="round" stroke-linejoin="round" x1="2300" y1="2950" x2="2300" y2= "3250" />
+  <line fill="none" stroke="#1B3045" stroke-width="120" stroke-linecap="round" stroke-linejoin="round" x1="2050" y1="3100" x2="2550" y2= "3100" />
+  <line fill="none" stroke="#1B3045" stroke-width="120" stroke-linecap="round" stroke-linejoin="round" x1="2300" y1="3250" x2="2300" y2= "3450" />
+  <path fill="none" stroke="#1B3045" stroke-width="120" stroke-linecap="round" stroke-linejoin="round" d="M1700 3500c-100,100 -100,200 0,300 100,100 100,200 0,300"/>
+  <path fill="none" stroke="#1B3045" stroke-width="120" stroke-linecap="round" stroke-linejoin="round" d="M2300 3550c-100,100 -100,200 0,300 100,100 100,200 0,300"/>
+  <path fill="none" stroke="#1B3045" stroke-width="120" stroke-linecap="round" stroke-linejoin="round" d="M2900 3500c-100,100 -100,200 0,300 100,100 100,200 0,300"/>
+ </g>
+</svg>
