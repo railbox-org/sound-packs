@@ -43,17 +43,19 @@ Every listed option is available at both sample rates.
 | Function | Output | MTC21 pin | Purpose |
 | --- | --- | --- | --- |
 | F0 | F0_F / F0_R | 8 / 7 | Directional three front white / two rear red lights |
-| F3 | AUX4 | 4 | Passenger-compartment lighting |
-| F4 | AUX3 | 13 | Destination boards at both ends |
-| F5 | AUX2 | 14 | Directional opposite-track lights (Pc2) |
-| F6 | AUX1 | 15 | Directional shunting lights |
-| F7 | AUX7 | 2 | Dim white headlights |
-| F8 | AUX6 | 3 | Disable directional cab lighting |
+| F3 | AUX6 | 3 | Disable directional cab lighting |
+| F4 | AUX4 | 4 | Passenger-compartment lighting |
+| F5 | AUX3 | 13 | Destination boards at both ends |
+| F6 | AUX7 | 2 | Dim white headlights |
+| F7 | AUX1 | 15 | Directional shunting lights |
+| F8 | AUX2 | 14 | Directional opposite-track lights (Pc2) |
 
-F5/F6 require F0; F6 takes priority over F5. F7 also dims the rear white shunting light
-while F6 is active. F8 disables the direction-dependent cab light with F0 on; with F0
-off, the last cab-light state is retained. These behaviors are provided by the ROBO
-lighting board.
+ROBO shares the PIKO sound source and function numbering, except for its lighting:
+F3 and F6 have the meanings above, and F9/F10 are unavailable because the board
+cannot disable the cab lights independently. F7/F8 require F0; F7 takes priority
+over F8. F6 also dims the rear white shunting light while F7 is active. F3 disables
+the direction-dependent cab light with F0 on; with F0 off, the last cab-light state
+is retained. These behaviors are provided by the ROBO lighting board.
 
 ## Generate ZIP archives locally
 

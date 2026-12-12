@@ -120,7 +120,7 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(list(unrelated.iterdir()), [])
         self.assertNotEqual(
             (self.root / "EN57_PIKO" / "_RAW" / "functions_EN57.txt").read_bytes(),
-            (self.root / "EN57_ROBO" / "_RAW" / "functions_EN57.txt").read_bytes(),
+            (self.root / "EN57_PIKO" / "_RAW" / "functions_EN57_robo.txt").read_bytes(),
         )
 
     def test_filename_overrides_are_used_for_generation_and_packaging(self):
@@ -279,18 +279,19 @@ class PipelineTests(unittest.TestCase):
 
     def test_robo_function_remapping_does_not_change_piko_functions(self):
         robo = function_lines(get_pack("EN57", "ROBO"))
-        self.assertIn("F6:9:Tryb manewrowy", robo)
-        self.assertIn("F7:14:Przyciemnienie świateł", robo)
-        self.assertIn("F8:4:Wył. oświetlenia kabiny", robo)
-        self.assertIn("F15:8M:Info ->", robo)
-        self.assertIn("F16:8M:Info <-", robo)
-        self.assertIn("F27:30M:Sprzęganie / rozsprzęganie", robo)
+        self.assertIn("F3:4:Wył. oświetlenia kabiny", robo)
+        self.assertIn("F6:14:Przyciemnienie świateł", robo)
+        self.assertIn("F7:9:Tryb manewrowy", robo)
+        self.assertIn("F8:50:Sygnał Pc2", robo)
+        self.assertIn("F20:8M:Info ->", robo)
+        self.assertIn("F21:8M:Info <-", robo)
+        self.assertFalse(any(line.startswith(("F9:", "F10:")) for line in robo))
         piko = function_lines(get_pack("EN57", "PIKO"))
         self.assertIn("F7:9:Tryb manewrowy", piko)
         self.assertIn("F8:50:Sygnał Pc2", piko)
         self.assertIn("F16:8:Zapowiedź 2", piko)
         mapping = Path(__file__).resolve().parents[2] / "_mappings" / "map_en57_robo.txt"
-        self.assertIn("O9:F7", mapping.read_text(encoding="utf-8").splitlines())
+        self.assertIn("O9:F6", mapping.read_text(encoding="utf-8").splitlines())
 
     def test_conversion_scales_inclusive_loop_points_and_removes_stale_outputs(self):
         pack = self.root / "Sample"
@@ -348,7 +349,7 @@ class PipelineTests(unittest.TestCase):
         self.assertFalse((self.root / "dist").exists())
 
     def test_change_detection_covers_options_shared_files_and_multiple_packs(self):
-        self.assertEqual(affected_packs(["EN57_ROBO/_RAW/F1.ogg"]), ["EN57"])
+        self.assertEqual(affected_packs(["EN57_PIKO/_RAW/F1.ogg"]), ["EN57"])
         self.assertEqual(affected_packs(["_mappings/map_sm42_kit.txt"]), ["SM42"])
         self.assertEqual(
             affected_packs([

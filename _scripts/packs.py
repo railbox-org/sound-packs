@@ -205,70 +205,63 @@ PACK_DEFINITIONS: dict[str, PackDefinition] = {
     },
     "EN57": {
         "loco_type": LocoType.Electric,
+        "source": "EN57_PIKO",
+        "extra_functions": {27, 29, 30, 31, 32},
+        "function_overrides": {
+            2: ("16M", "Trąbka wysoka"),
+            3: ("88", "Światło kabiny"),
+            4: ("10", "Światła wewnętrzne"),
+            5: ("22", "Światła tablicy"),
+            6: ("14", "Światła długie"),
+            7: ("9", "Tryb manewrowy"),
+            8: ("50", "Sygnał Pc2"),
+            9: ("2", "Wyłączenie świateł od strony kabiny A"),
+            10: ("2", "Wyłączenie świateł od strony kabiny B"),
+            11: ("34M", "Gwizdek"),
+            13: ("16M", "Trąbka niska"),
+            14: ("106M", "Trąbka dwutonowa"),
+            18: ("40M", "Ciśnienie"),
+            19: ("72", "Sprężarka mała"),
+            20: ("8M", "Info ->"),
+            21: ("8M", "Info <-"),
+            22: ("23", "Wył. dźwięk hamowania"),
+            25: ("18", "Drzwi pasażerskie"),
+            26: ("15M", "Bzyczek"),
+            27: ("38", "Skrzypienie kół"),
+            29: ("18", "Drzwi kabiny"),
+            30: ("57", "Piaskowanie"),
+            31: ("19", "Wentylator"),
+            32: ("7", "Hałas od gum"),
+        },
+        "logic": [
+            "F2_L1500_ESTOP_D200",
+            "F7_BLOCK_F0",
+            f"F7_BLOCK_F{F_WHEELS}",
+            "F7_BLOCK_F8",
+            "F8_BLOCK_F0",
+            "F11_BLOCKDRV",
+            "F15_BLOCKDRV",
+            "F16_BLOCKDRV",
+            "F25_BLOCKDRV",
+            "F29_BLOCKDRV",
+            f"F{F_COMPRESSOR}_L6000_DCL_V300",
+            "F32_RANDOM_S20_E90_L7000_INMOVE",
+            f"F32_L4000_ACC_V20",
+        ],
         "options": {
             "PIKO": {
-                "source": "EN57_PIKO",
                 "mapping": "map_en57_piko.txt",
-                "logic": [
-                    "F2_L1500_ESTOP_D200",
-                    "F4_DIM_F0_V100",
-                    "F7_BLOCK_F0",
-                    f"F7_BLOCK_F{F_WHEELS}",
-                    "F7_BLOCK_F7",
-                    "F7_BLOCK_F8",
-                    "F8_BLOCK_F0",
-                    "F11_BLOCKDRV",
-                    "F14_RANDOM_S20_E90_L7000_INMOVE",
-                    f"F{F_COMPRESSOR}_L4000_DCL_V300",
-                    f"F19_L4000_ACC_V200",
-                    "F20_BLOCKDRV",
-                ],
                 "cv": cv_values(SHUNTING_MODE_FUNCTION_NUMBER=7, PINS_CONFIGURATION=1),
-                "extra_functions": {29, 30, 31},
-                "omitted_functions": {9, 10},
-                "function_overrides": {
-                    3: ("4", "Światła kabiny"),
-                    4: ("2", "Światło wewnętrzne"),
-                    5: ("22", "Światła tablicy"),
-                    6: ("16M", "Trąbka Niska"),
-                    7: ("9", "Tryb manewrowy"),
-                    8: ("50", "Sygnał Pc2"),
-                    11: ("34M", "Gwizdek"),
-                    14: ("7", "Hałas od gum"),
-                    19: ("44", "Sprężarka 2"),
-                    20: ("8M", "Info ->"),
-                    21: ("8M", "Info <-"),
-                    25: ("18", "Drzwi wagonu"),
-                    26: ("15", "Bzyczek"),
-                    29: ("18", "Drzwi kabiny"),
-                    30: ("57", "Piaskowanie"),
-                    31: ("19", "Wentylator"),
-                },
             },
             "ROBO": {
-                "source": "EN57_ROBO",
                 "mapping": "map_en57_robo.txt",
-                "logic": ESTOP + block_drive(9, 27, 14, 13, 18, 20, 29)
-                + ["F10_L4000_DCL_V300", "F25_L4000_ACC_V200"],
-                "cv": cv_values(MUTE_BRAKING_SOUND=21, MUTE_ALL_SOUNDS_AT_ONCE=19),
-                "extra_functions": {27, 29, 30},
-                "omitted_functions": {12, 19, 21},
+                "cv_file": "cv_robo.txt",
+                "functions_file": "functions_EN57_robo.txt",
+                "cv": cv_values(SHUNTING_MODE_FUNCTION_NUMBER=7),
+                "omitted_functions": {3, 10},
                 "function_overrides": {
-                    0: ("3", "Światła białe/czerwone"),
-                    2: ("16M", "Trąbka Niska"),
-                    3: ("2", "Oświetlenie pasażerskie"), 4: ("22", "Oświetlenie tablic kierunkowych"),
-                    5: ("50", "Sygnał Pc2"), 6: ("9", "Tryb manewrowy"),
-                    7: ("14", "Przyciemnienie świateł"), 8: ("4", "Wył. oświetlenia kabiny"),
-                    9: ("18", "Drzwi wagonu"), 10: ("44", "Sprężarka"),
-                    11: ("13", "Pantograf"), 13: ("8", "Zapowiedź 1"),
-                    14: ("8", "Zapowiedź 2"), 15: ("8M", "Info ->"),
-                    16: ("8M", "Info <-"),
-                    17: ("16M", "Trąbka Wysoka"), 18: ("15", "Bzyczek"),
-                    20: ("34M", "Gwizdek"), 22: ("23", "Skrzypienie kół"),
-                    23: ("31", "Stukot kół"), 24: ("19", "Wentylator"),
-                    25: ("7", "Hałas od gum"), 26: ("28M", "Ciśnienie"),
-                    27: ("30M", "Sprzęganie / rozsprzęganie"),
-                    29: ("18", "Drzwi kabiny"), 30: ("57", "Piaskowanie"),
+                    9: ("4", "Wył. oświetlenia kabiny"),
+                    6: ("14", "Przyciemnienie świateł"),
                 },
             },
         },
@@ -487,16 +480,19 @@ _DEFINITIONS_BY_SOURCE = {
 def select_packs(names: list[str] | None = None) -> list[Pack]:
     if not names:
         return list(PACKS)
-    selected = [
-        pack for pack in PACKS
-        if pack.key in names or pack.name in names or pack.source in names
-    ]
-    unknown = set(names) - {
-        value for pack in selected for value in (pack.key, pack.name, pack.source)
-    }
+    selected: set[Pack] = set()
+    unknown: set[str] = set()
+    for name in names:
+        matches = [pack for pack in PACKS if pack.name == name or pack.key == name]
+        if not matches:
+            matches = [pack for pack in PACKS if pack.source == name]
+        if matches:
+            selected.update(matches)
+        else:
+            unknown.add(name)
     if unknown:
         raise ValueError(f"Unknown sound packs: {', '.join(sorted(unknown))}")
-    return selected
+    return [pack for pack in PACKS if pack in selected]
 
 
 def get_pack(name: str, option: str = "") -> Pack:
