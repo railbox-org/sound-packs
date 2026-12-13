@@ -135,8 +135,8 @@ FUNCTIONS = {
     F_WHEELS: ("31", "Stukot kół"),
     F_RAILS: ("23", "Skrzypienie kół"),
     14: ("43", "Hamulec"),
-    15: ("8", "Zapowiedź 1"),
-    16: ("8", "Zapowiedź 2"),
+    15: ("8M", "Zapowiedź 1"),
+    16: ("8M", "Zapowiedź 2"),
     F_COMPRESSOR: ("44", "Sprężarka"),
     18: ("28M", "Ciśnienie"),
     F_SMALL_AIR: ("44", "Sprężarka mała"),
@@ -333,7 +333,7 @@ PACK_DEFINITIONS: dict[str, PackDefinition] = {
         ),
         "omitted_functions": SECOND_ANNOUNCEMENT_FUNCTIONS,
         "function_overrides": {
-            4: ("2", "Podświetlenie przedziału maszynowego"),
+            4: ("4", "Podświetlenie przedziału maszynowego"),
         },
     },
     "EU07": {
@@ -397,7 +397,7 @@ PACK_DEFINITIONS: dict[str, PackDefinition] = {
                 + max_brightness(AUX1=10, AUX2=10, AUX3=10, AUX4=10, AUX6=10, AUX7=10)
                 + lighting_effect(F0_F=16, F0_R=16, AUX1=16, AUX2=16, AUX3=16, AUX4=16, AUX6=16, AUX7=16),
                 "extra_functions": LIGHT_FUNCTIONS | {F_PC2, 24},
-                "function_overrides": {24: ("4", "Swiatla pulpitu")},
+                "function_overrides": {24: ("61", "Swiatla pulpitu")},
             },
         },
     },
@@ -414,7 +414,7 @@ PACK_DEFINITIONS: dict[str, PackDefinition] = {
         "cv": cv_values(MUTE_BRAKING_SOUND=69, LOAD_ACCEL=30, LOAD_DECEL=50, LOAD_MIN_AT_DRIVE=0),
         "extra_functions": ANNOUNCEMENT_FUNCTIONS,
         "function_overrides": {
-            22: ("6", "Prądnica ogrzewcza"),
+            22: ("68", "Prądnica ogrzewcza"),
             26: ("18", "Drzwi wagonu "),
         },
     },

@@ -11,8 +11,8 @@ F11:30M:Rozsprzęganie
 F12:31:Stukot kół
 F13:23:Skrzypienie kół
 F14:43:Hamulec
-F15:8:Zapowiedź 1
-F16:8:Zapowiedź 2
+F15:8M:Zapowiedź 1
+F16:8M:Zapowiedź 2
 F17:15:Dzwon
 F18:28M:Para
 F19:20:Węgel
