@@ -228,13 +228,13 @@ class PipelineTests(unittest.TestCase):
         base = generated_files(sm42)
         kit = function_lines(get_pack("SM42", "KIT"))
         self.assertIn("F7:64:Światła tylne", kit)
-        self.assertIn("F24:4:Swiatla pulpitu", kit)
+        self.assertIn("F24:61:Swiatla pulpitu", kit)
         self.assertNotIn("F7:64:Światła tylne", function_lines(sm42))
         self.assertEqual(generated_files(sm42), base)
         for pack in select_packs(["SM42"]):
             with self.subTest(pack=pack.key):
                 lines = function_lines(pack)
-                self.assertEqual(lines.count("F16:8:Zapowiedź 2"), 1)
+                self.assertEqual(lines.count("F16:8M:Zapowiedź 2"), 1)
                 self.assertEqual(lines.count("F26:18:Drzwi wagonu 2"), 1)
 
         ep09 = get_pack("EP09", "PIKO")
@@ -270,8 +270,8 @@ class PipelineTests(unittest.TestCase):
 
     def test_tp1_keeps_announcements_without_adding_coach_doors(self):
         lines = function_lines(get_pack("Tp1"))
-        self.assertIn("F15:8:Zapowiedź 1", lines)
-        self.assertIn("F16:8:Zapowiedź 2", lines)
+        self.assertIn("F15:8M:Zapowiedź 1", lines)
+        self.assertIn("F16:8M:Zapowiedź 2", lines)
         self.assertFalse(any(line.startswith(("F25:", "F26:")) for line in lines))
         electric = function_lines(get_pack("EU07", "PIKO"))
         self.assertIn("F25:18:Drzwi wagonu 1", electric)
@@ -279,19 +279,20 @@ class PipelineTests(unittest.TestCase):
 
     def test_robo_function_remapping_does_not_change_piko_functions(self):
         robo = function_lines(get_pack("EN57", "ROBO"))
-        self.assertIn("F3:4:Wył. oświetlenia kabiny", robo)
+        self.assertIn("F9:4:Wył. oświetlenia kabiny", robo)
         self.assertIn("F6:14:Przyciemnienie świateł", robo)
         self.assertIn("F7:9:Tryb manewrowy", robo)
         self.assertIn("F8:50:Sygnał Pc2", robo)
         self.assertIn("F20:8M:Info ->", robo)
         self.assertIn("F21:8M:Info <-", robo)
-        self.assertFalse(any(line.startswith(("F9:", "F10:")) for line in robo))
+        self.assertFalse(any(line.startswith(("F3:", "F10:")) for line in robo))
         piko = function_lines(get_pack("EN57", "PIKO"))
         self.assertIn("F7:9:Tryb manewrowy", piko)
         self.assertIn("F8:50:Sygnał Pc2", piko)
-        self.assertIn("F16:8:Zapowiedź 2", piko)
+        self.assertIn("F16:8M:Zapowiedź 2", piko)
         mapping = Path(__file__).resolve().parents[2] / "_mappings" / "map_en57_robo.txt"
         self.assertIn("O9:F6", mapping.read_text(encoding="utf-8").splitlines())
+        self.assertIn("O8:F9", mapping.read_text(encoding="utf-8").splitlines())
 
     def test_conversion_scales_inclusive_loop_points_and_removes_stale_outputs(self):
         pack = self.root / "Sample"
